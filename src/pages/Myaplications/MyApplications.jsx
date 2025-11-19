@@ -17,8 +17,8 @@ const MyApplications = () => {
         <div>
             <ApplicationSatats></ApplicationSatats>
             <Suspense fallback={'loading your applications'}>
-                <ApplicationList myApplicationsPromise={myApplicationsPromise(user.email)}>
-                    
+                <ApplicationList 
+                   myApplicationsPromise={myApplicationsPromise(user.email)}>
                 </ApplicationList>
             </Suspense>
         </div>

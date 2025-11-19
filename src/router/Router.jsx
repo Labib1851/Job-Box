@@ -32,6 +32,9 @@ import JobDetails from "../pages/JobDetails/JobDetails";
 import PrivateRoutes from "../routs/PrivateRoutes";
 import JobApply from "../pages/jobApply/JobApply";
 import MyApplications from "../pages/Myaplications/MyApplications";
+import AddJob from "../pages/Addjob/AddJob";
+import MyPostedJobs from "../pages/MyPostAJob/MyPostedJobs";
+import ViewApplications from "../pages/Viewapplications/ViewApplications";
 
 
 
@@ -57,7 +60,19 @@ const router = createBrowserRouter([
         path:'myApplications',
         element: <PrivateRoutes><MyApplications></MyApplications></PrivateRoutes>
       },
-
+      {
+        path:'addJob',
+        element: <PrivateRoutes><AddJob></AddJob></PrivateRoutes>
+      },
+      {
+        path:'myPostedJobs',
+        element: <PrivateRoutes><MyPostedJobs></MyPostedJobs></PrivateRoutes>
+      },
+      {
+        path: 'applications/:job_id',
+        element: <PrivateRoutes><ViewApplications></ViewApplications></PrivateRoutes>,
+         loader: ({params}) => fetch(`http://localhost:5000/applications/job/${params.job_id}`)
+      },
       {
         path: 'register',
         Component: Register
